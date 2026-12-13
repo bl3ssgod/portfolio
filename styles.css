@@ -185,7 +185,16 @@ dialog .toolbar{min-width:0}
 }
 
 /* Project links and the LMS walkthrough */
-.plate img, .excerpt img {height: auto}
+.plate img, .excerpt img {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+.projecthead > div, .lmsgallery figure {min-width: 0}
+.projecthead .number {flex-shrink: 0}
+.author .case1 .casecopy {width: 100%}
 .postercrop .underlink {
   gap: 7px;
   max-width: 100%;
@@ -197,12 +206,16 @@ dialog .toolbar{min-width:0}
 .repo-link {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 0.65em;
+  max-width: 100%;
+  margin-block: 4px;
   min-height: 44px;
+  line-height: 1.4;
   font-size: 15px;
   font-weight: 500;
 }
-.repo-link b {font-weight: 400}
+.repo-link svg, .repo-link b {flex: none; display: block}
+.repo-link b {font-weight: 400; line-height: 1}
 .repo-link span {text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: .25em}
 .repo-link:is(:hover,:focus-visible) span {text-decoration-color: currentColor}
 @media (prefers-reduced-motion:no-preference) {
