@@ -1,10 +1,10 @@
 const stages = [...document.querySelectorAll('[data-stage]')];
 const explanation = document.querySelector('#flow .explanation');
 const story = [
-  ['Педагог публикует оценку', 'В журнале педагог выбирает действие публикации черновиков для учебной группы.'],
-  ['Сервер проверяет права', 'FastAPI проверяет роль пользователя и право работать с группой. Только после этого сервис выбирает черновики для публикации.'],
-  ['Оценка и событие сохраняются вместе', 'В одной транзакции PostgreSQL фиксирует время публикации и добавляет событие grade_published в outbox.'],
-  ['Семья получает уведомление', 'Воркер Taskiq обрабатывает событие после фиксации транзакции. При временной ошибке доставка повторяется.']
+  ['Педагог выбирает группу', 'В журнале он нажимает «Опубликовать все черновики». До публикации ученики и родители этих оценок не видят.'],
+  ['Сервер проверяет доступ', 'Сервер проверяет, может ли педагог работать с этой группой, и выбирает её черновики за выбранную четверть.'],
+  ['Оценки и события сохраняются вместе', 'В одной транзакции сервер отмечает оценки как опубликованные и для каждой записывает событие grade_published в таблицу исходящих событий (outbox).'],
+  ['Семья получает уведомление', 'После завершения транзакции фоновая задача читает события и создаёт уведомления для ученика и родителей. При временном сбое она повторяет попытку.']
 ];
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const author = document.body.classList.contains('motion-b');
@@ -18,35 +18,86 @@ function showStage(index) {
   reveal(explanation,6);
 }
 stages.forEach((stage,i)=>stage.addEventListener('click',()=>navigateStage(i)));
-const annotation=document.querySelector('#annotation');
-const triggers=[...document.querySelectorAll('[data-start]')];
-const briefStages=[...annotation.querySelectorAll('[data-brief]')];
-let opener;
-function showBrief(index){
-  briefStages.forEach((stage,i)=>stage.setAttribute('aria-pressed',String(i===index)));
-  const note=annotation.querySelector('.explanation');
-  note.querySelector('strong').textContent=story[index][0];
-  note.querySelector('p').textContent=story[index][1];
-  reveal(note,4);
-}
-function toggleAnnotation(open){
-  annotation.hidden=!open;
-  triggers.forEach(b=>b.setAttribute('aria-expanded',String(open)));
-  if(open){showBrief(0);briefStages[0].focus({preventScroll:true});}
-  else opener.focus({preventScroll:true});
-}
-triggers.forEach(button=>button.addEventListener('click',()=>{opener=button;toggleAnnotation(annotation.hidden);}));
-briefStages.forEach((button,i)=>button.addEventListener('click',()=>showBrief(i)));
-document.querySelector('#dismiss').addEventListener('click',()=>toggleAnnotation(false));
-annotation.addEventListener('keydown',e=>{if(e.key==='Escape')toggleAnnotation(false);});
 const plates=[...document.querySelectorAll('.plate')];
 const modal=document.querySelector('dialog');
+const viewer=modal.querySelector('.viewer');
+const large=modal.querySelector('.large');
+const smaller=modal.querySelector('.smaller');
+const bigger=modal.querySelector('.bigger');
+const reset=modal.querySelector('.reset');
+const pointers=new Map();
+let scale=1, shiftX=0, shiftY=0, gesture, tap;
+const limit=(n,min,max)=>Math.max(min,Math.min(n,max));
+function place(s,x,y){
+  scale=s;
+  const {clientWidth:w,clientHeight:h}=viewer;
+  const thumb=plates[selected].querySelector('img');
+  const ratio=Number(thumb.getAttribute('width'))/Number(thumb.getAttribute('height'));
+  // Clamp to the visible bitmap, excluding the empty object-fit margins.
+  const maxX=Math.max(0,(Math.min(w,h*ratio)*s-w)/2);
+  const maxY=Math.max(0,(Math.min(h,w/ratio)*s-h)/2);
+  shiftX=limit(x,-maxX,maxX);
+  shiftY=limit(y,-maxY,maxY);
+  large.style.transform='translate('+shiftX+'px,'+shiftY+'px) scale('+s+')';
+  viewer.classList.toggle('magnified',s>1);
+  reset.textContent=Number(s.toFixed(1)).toLocaleString('ru')+'×';
+  smaller.setAttribute('aria-disabled',String(s===1));
+  bigger.setAttribute('aria-disabled',String(s===5));
+}
+function zoomTo(value,x=0,y=0){
+  const s=limit(value,1,5);
+  const from=getComputedStyle(large).transform;
+  place(s,x+(shiftX-x)*s/scale,y+(shiftY-y)*s/scale);
+  travel(large,[{transform:from},{transform:large.style.transform}],180);
+}
+smaller.onclick=()=>zoomTo(scale-1);
+bigger.onclick=()=>zoomTo(scale+1);
+reset.onclick=()=>zoomTo(1);
+window.addEventListener('resize',()=>{if(modal.open)place(scale,shiftX,shiftY);});
+
+// Track the gesture midpoint in coordinates relative to the image centre.
+function measure(){
+  const [a,b=a]=pointers.values();
+  const rect=viewer.getBoundingClientRect();
+  return {
+    x:(a.clientX+b.clientX-rect.width)/2-rect.left,
+    y:(a.clientY+b.clientY-rect.height)/2-rect.top,
+    distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),
+    scale,shiftX,shiftY
+  };
+}
+viewer.addEventListener('pointerdown',e=>{
+  if(e.button!==0 || pointers.size===2)return;
+  viewer.setPointerCapture(e.pointerId);
+  pointers.set(e.pointerId,e);
+  large.getAnimations().forEach(a=>a.cancel());
+  gesture=measure();
+  tap=pointers.size===1;
+});
+viewer.addEventListener('pointermove',e=>{
+  if(!pointers.has(e.pointerId))return;
+  pointers.set(e.pointerId,e);
+  const point=measure();
+  if(tap && Math.hypot(point.x-gesture.x,point.y-gesture.y)<5)return;
+  tap=false;
+  const s=limit(gesture.scale*point.distance/gesture.distance,1,5);
+  place(s,point.x+(gesture.shiftX-gesture.x)*s/gesture.scale,
+          point.y+(gesture.shiftY-gesture.y)*s/gesture.scale);
+});
+function release(e){
+  if(!pointers.delete(e.pointerId))return;
+  if(tap && e.type==='pointerup')zoomTo(scale===1?3:1,gesture.x,gesture.y);
+  tap=false;
+  if(pointers.size)gesture=measure();
+}
+['pointerup','pointercancel','lostpointercapture'].forEach(name=>viewer.addEventListener(name,release));
 let selected=0;
 function display(index) {
   selected=(index+plates.length)%plates.length;
   const image=plates[selected].querySelector('img');
-  const large=modal.querySelector('.large');
   const changed=modal.open && large.src!==image.src;
+  pointers.clear();
+  place(1,0,0);
   large.src=image.src;
   if(changed) travel(large,[{transform:'translateX('+slideDirection*14+'px)'},{transform:'none'}],190);
   large.alt=image.alt;
@@ -58,7 +109,19 @@ modal.querySelector('.close').addEventListener('click',()=>modal.close());
 modal.querySelector('.prev').addEventListener('click',()=>moveSlide(-1));
 modal.querySelector('.next').addEventListener('click',()=>moveSlide(1));
 modal.addEventListener('click',e=>{if(e.target===modal)modal.close();});
-modal.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();moveSlide(e.key==='ArrowRight'?1:-1);}});
+modal.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  const key=e.key;
+  if(key==='+'||key==='=')zoomTo(scale+1);
+  else if(key==='-')zoomTo(scale-1);
+  else if(key==='0')zoomTo(1);
+  else if(scale>1 && key.startsWith('Arrow')){
+    place(scale,shiftX+(key==='ArrowLeft'?80:key==='ArrowRight'?-80:0),
+                shiftY+(key==='ArrowUp'?80:key==='ArrowDown'?-80:0));
+  }else if(key==='ArrowRight'||key==='ArrowLeft')moveSlide(key==='ArrowRight'?1:-1);
+  else return;
+  e.preventDefault();
+});
 
 let slideDirection=1;
 function travel(el, frames, duration){
@@ -142,10 +205,18 @@ document.querySelectorAll('.projecthead h3').forEach(title=>{
   const details=project.querySelector('details');
   details.id=project.id+'-details';
   anchor.href='#'+details.id;
-  anchor.addEventListener('click',()=>{details.open=true;});
   anchor.textContent=title.textContent;
   title.replaceChildren(anchor);
 });
+function openDetails(hash){
+  const details=document.getElementById(hash.slice(1));
+  if(details?.tagName==='DETAILS')details.open=true;
+}
+document.querySelectorAll('a[href$="-details"]').forEach(link=>{
+  link.addEventListener('click',()=>openDetails(link.hash));
+});
+window.addEventListener('hashchange',()=>openDetails(location.hash));
+openDetails(location.hash);
 if('IntersectionObserver' in window){
   const observer=new IntersectionObserver(entries=>{
     for(const entry of entries){
@@ -161,3 +232,24 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.projecthead').forEach(el=>observer.observe(el));
 }
 motion.addEventListener('change',()=>{if(motion.matches)document.getAnimations().forEach(a=>a.cancel());});
+
+const nextWork = document.querySelector('.next-work');
+if (nextWork) {
+  const count = document.querySelectorAll('.projects > .project').length;
+  nextWork.querySelector('.next-index').textContent = String(count + 1).padStart(2, '0');
+  if ('IntersectionObserver' in window) {
+    const line = nextWork.querySelector('.next-line i');
+    const onView = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      onView.disconnect();
+      if (motion.matches) return;
+      line.animate([
+        {transform: 'translateX(150%)', easing: 'ease-in-out'},
+        {transform: 'translateX(300%)', offset: .25, easing: 'ease-in-out'},
+        {transform: 'translateX(0)', offset: .75, easing: 'ease-in-out'},
+        {transform: 'translateX(150%)'}
+      ], 4400);
+    });
+    onView.observe(line.parentElement);
+  }
+}

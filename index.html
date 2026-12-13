@@ -1,189 +1,201 @@
 <!DOCTYPE html>
 
-<html id="top" lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="dark" name="color-scheme"/><title>Портфолио · Backend-разработчик</title><link href="./favicon-32.png" rel="icon" sizes="32x32" type="image/png"/><link href="./apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/><link href="./styles.css" rel="stylesheet"/></head><body class="author motion-b"><a class="skip" href="#main">К содержанию</a><div class="page"><header class="mast"><nav aria-label="Основная навигация"><a href="#cases">Работы</a><a href="#skills">Навыки</a><a href="#contact">Контакты</a></nav><a class="git" href="https://github.com/bl3ssgod">GitHub ↗</a></header><main id="main"><section class="hero poster"><div class="herotext"><h1>Портфолио.</h1><p class="specialization">Backend-разработчик</p><p class="introdesc">Проектирую API и базы данных. Реализую бизнес-логику и довожу её до рабочего интерфейса.</p></div><div class="postermedia"><a aria-label="Основной проект Платформа" class="giant" href="#lms">01</a><div class="postercrop"><button aria-controls="annotation" aria-expanded="false" aria-label="Разобрать публикацию оценки в LMS" class="excerpt" data-start="" type="button"><img alt="Фрагмент журнала с действием публикации оценок" src="./assets/lms-journal-excerpt.webp"/><span aria-hidden="true" class="hotspot"></span></button><div class="microbar"><strong>LMS «Платформа»</strong><button aria-controls="annotation" aria-expanded="false" class="underlink" data-start="" type="button">Как публикуется оценка <span>↘</span></button></div><aside aria-label="Разбор действия" hidden="" id="annotation"><div aria-label="Путь публикации" class="stages" role="group"><button aria-pressed="true" data-brief="0" type="button"><small>01</small>Журнал</button><button aria-pressed="false" data-brief="1" type="button"><small>02</small>FastAPI</button><button aria-pressed="false" data-brief="2" type="button"><small>03</small>PostgreSQL</button><button aria-pressed="false" data-brief="3" type="button"><small>04</small>Taskiq</button></div><div aria-live="polite" class="explanation"><strong></strong><p></p></div><div class="toolbar"><a class="sourcelink" href="#lms">К проекту ↓</a><button id="dismiss" type="button">Свернуть ↑</button></div></aside></div></div></section><section id="cases"><div class="sectionline"><h2>Избранные работы</h2><span>01 — 03</span></div><div class="projects"><article class="project case0" id="lms"><div class="projecthead"><span aria-hidden="true" class="number">01</span><div><p class="eyeline">Основной проект · Образование</p><h3>LMS «Платформа»</h3></div></div><div class="casebody"><div class="casecopy"><p>Система для начальной школы. Педагоги ведут уроки и журнал, ученики видят задания, а семьи получают доступ к опубликованным оценкам, расписанию и сводке недели.</p><p class="stack">Python · FastAPI · SQLAlchemy · Alembic · PostgreSQL · Redis · Taskiq · S3 · React · TypeScript · Docker Compose</p><details><summary>Технические подробности</summary><ul><li>Расписание с заменами, учёт посещаемости и очной сдачи тетрадей.</li><li>Оценки с черновиками и историей исправлений. В первом классе действует безотметочная шкала.</li><li>Адресные объявления и скачивание вложений после проверки доступа.</li><li><strong>Доступ. </strong>Сессии с отзывом в Redis и защита от CSRF. API проверяет роль и право на конкретный объект. Например, родитель видит данные только привязанного ребёнка.</li><li><strong>Публикация оценок. </strong>Изменение и событие уведомления пишутся в одной транзакции PostgreSQL. Воркер Taskiq обрабатывает outbox с повторными попытками. Для повторных запросов записи оценок API поддерживает ключ идемпотентности.</li><li><strong>Интеграции. </strong>Типы API для фронтенда генерируются из OpenAPI. Вложения хранятся в приватном S3, сервер проверяет права перед выдачей файла.</li></ul></details><p class="private">Закрытый репозиторий</p></div><div class="lmsgallery"><figure><button aria-label="Увеличить изображение: Журнал педагога" class="plate" data-zoom="0" type="button"><img alt="Журнал педагога" loading="lazy" src="./assets/lms-journal.webp"/><b aria-hidden="true">⤢</b></button><figcaption>Журнал педагога <span>/ демоданные</span></figcaption></figure><figure><button aria-label="Увеличить изображение: Семейный кабинет" class="plate" data-zoom="1" type="button"><img alt="Семейный кабинет" loading="lazy" src="./assets/lms-family.webp"/><b aria-hidden="true">⤢</b></button><figcaption>Семейный кабинет <span>/ демоданные</span></figcaption></figure></div></div><section aria-labelledby="flowtitle" id="flow"><div class="flowheading"><p class="eyeline">Серверная архитектура</p><h4 id="flowtitle">Публикация оценки</h4></div><div class="flowbody"><div aria-label="Этапы публикации оценки" class="stages" role="group"><button aria-pressed="true" data-stage="0" type="button"><small>01</small>Журнал</button><button aria-pressed="false" data-stage="1" type="button"><small>02</small>FastAPI</button><button aria-pressed="false" data-stage="2" type="button"><small>03</small>PostgreSQL</button><button aria-pressed="false" data-stage="3" type="button"><small>04</small>Taskiq</button></div><div aria-live="polite" class="explanation"><strong>Педагог публикует оценку</strong><p>В журнале педагог выбирает действие публикации черновиков для учебной группы.</p></div></div></section></article><article class="project case1" id="areal"><div class="projecthead"><span aria-hidden="true" class="number">02</span><div><p class="eyeline">Производственная практика</p><h3>Кадровая система «Ареал»</h3></div></div><div class="casebody"><div class="casecopy"><p>Учебная система со справочниками организаций, отделов и должностей.</p><p class="stack">TypeScript · NestJS · PostgreSQL · Vue · Quasar · Docker</p><details><summary>Технические подробности</summary><ul><li>REST API для просмотра, добавления, изменения и мягкого удаления записей.</li><li>Внешний ключ в PostgreSQL ограничивает вложенность отделов одной организацией. API проверяет циклы и блокирует удаление отдела с действующими подотделами.</li></ul></details><a class="sourcelink" href="https://github.com/bl3ssgod/areal-praktika">Репозиторий ↗</a></div><figure><button aria-label="Увеличить изображение: Справочник отделов" class="plate" data-zoom="2" type="button"><img alt="Справочник отделов" loading="lazy" src="./assets/areal.webp"/><b aria-hidden="true">⤢</b></button><figcaption>Справочник отделов <span>/ демоданные</span></figcaption></figure></div></article><article class="project case2" id="bot"><div class="projecthead"><span aria-hidden="true" class="number">03</span><div><p class="eyeline">Чат-бот · Интеграции</p><h3>ИИ-чат-бот для сайта</h3></div></div><div class="casebody"><div class="casecopy"><p>Консультант для детейлинг-студии. Помогает уточнить услугу, сориентироваться по цене и выбрать время записи.</p><p class="stack">Python · FastAPI · aiogram · SQLite · Gemini API · JavaScript</p><details><summary>Технические подробности</summary><ul><li>Веб-виджет и Telegram-бот используют общее ядро диалога. Shadow DOM изолирует стили виджета от страницы.</li><li>FastAPI принимает сообщения, SQLite хранит записи. Сервер может отправлять данные заявки в Google Sheets через вебхук.</li></ul></details></div><figure><button aria-label="Увеличить изображение: Диалог с консультантом" class="plate" data-zoom="3" type="button"><img alt="Диалог с консультантом" loading="lazy" src="./assets/chatbot.webp"/><b aria-hidden="true">⤢</b></button><figcaption>Диалог с консультантом <span>/ демоданные</span></figcaption></figure></div></article></div></section><section class="skills" id="skills"><div><p class="eyeline">Обо мне</p><h2>Навыки</h2><p class="about">Реализую сценарии целиком, от модели данных и правил доступа до интерфейса. В backend больше всего интересуют транзакции, авторизация и надёжная доставка событий.</p></div><dl><div><dt>Backend</dt><dd>Python, FastAPI, Node.js, NestJS, REST, OpenAPI<a href="#lms">Права доступа в LMS ↗</a></dd></div><div><dt>Данные</dt><dd>PostgreSQL, SQLite, Redis, SQLAlchemy, Alembic<a href="#areal">Иерархия отделов в «Ареале» ↗</a></dd></div><div><dt>Разработка</dt><dd>Git, Docker Compose, pytest, TypeScript, React, Vue<a href="#bot">Интеграция веб-виджета и Telegram ↗</a></dd></div></dl></section></main><footer id="contact"><div><p class="contact-name">Максим Чернигин</p><h2>Связаться</h2><p>Ищу позицию Junior Backend Developer или Fullstack Developer с фокусом на серверную часть.</p></div><div class="contacts"><a href="https://t.me/godblessed77">Telegram <span>↗</span></a><a href="https://github.com/bl3ssgod">GitHub <span>↗</span></a></div><div class="end"><a href="https://github.com/bl3ssgod/portfolio">Код портфолио ↗</a><a href="#top">Наверх ↑</a></div></footer></div><dialog aria-labelledby="zoomtitle"><div class="toolbar"><strong id="zoomtitle"></strong><button class="close" type="button">Закрыть ×</button></div><img alt="" class="large"/><div class="toolbar"><button class="prev" type="button">← Предыдущее</button><button class="next" type="button">Следующее →</button></div></dialog><template id="license-golos">Copyright 2019 The Golos Text Project Authors (https://github.com/googlefonts/golos-text)
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-This license is copied below, and is also available with a FAQ at:
-https://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION &amp; CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-</template><template id="license-plex">Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
-
-This Font Software is licensed under the SIL Open Font License, Version 1.1.
-
-This license is copied below, and is also available with a FAQ at: http://scripts.sil.org/OFL
-
-
------------------------------------------------------------
-SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
------------------------------------------------------------
-
-PREAMBLE
-The goals of the Open Font License (OFL) are to stimulate worldwide
-development of collaborative font projects, to support the font creation
-efforts of academic and linguistic communities, and to provide a free and
-open framework in which fonts may be shared and improved in partnership
-with others.
-
-The OFL allows the licensed fonts to be used, studied, modified and
-redistributed freely as long as they are not sold by themselves. The
-fonts, including any derivative works, can be bundled, embedded,
-redistributed and/or sold with any software provided that any reserved
-names are not used by derivative works. The fonts and derivatives,
-however, cannot be released under any other type of license. The
-requirement for fonts to remain under this license does not apply
-to any document created using the fonts or their derivatives.
-
-DEFINITIONS
-"Font Software" refers to the set of files released by the Copyright
-Holder(s) under this license and clearly marked as such. This may
-include source files, build scripts and documentation.
-
-"Reserved Font Name" refers to any names specified as such after the
-copyright statement(s).
-
-"Original Version" refers to the collection of Font Software components as
-distributed by the Copyright Holder(s).
-
-"Modified Version" refers to any derivative made by adding to, deleting,
-or substituting -- in part or in whole -- any of the components of the
-Original Version, by changing formats or by porting the Font Software to a
-new environment.
-
-"Author" refers to any designer, engineer, programmer, technical
-writer or other person who contributed to the Font Software.
-
-PERMISSION &amp; CONDITIONS
-Permission is hereby granted, free of charge, to any person obtaining
-a copy of the Font Software, to use, study, copy, merge, embed, modify,
-redistribute, and sell modified and unmodified copies of the Font
-Software, subject to the following conditions:
-
-1) Neither the Font Software nor any of its individual components,
-in Original or Modified Versions, may be sold by itself.
-
-2) Original or Modified Versions of the Font Software may be bundled,
-redistributed and/or sold with any software, provided that each copy
-contains the above copyright notice and this license. These can be
-included either as stand-alone text files, human-readable headers or
-in the appropriate machine-readable metadata fields within text or
-binary files as long as those fields can be easily viewed by the user.
-
-3) No Modified Version of the Font Software may use the Reserved Font
-Name(s) unless explicit written permission is granted by the corresponding
-Copyright Holder. This restriction only applies to the primary font name as
-presented to the users.
-
-4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
-Software shall not be used to promote, endorse or advertise any
-Modified Version, except to acknowledge the contribution(s) of the
-Copyright Holder(s) and the Author(s) or with their explicit written
-permission.
-
-5) The Font Software, modified or unmodified, in part or in whole,
-must be distributed entirely under this license, and must not be
-distributed under any other license. The requirement for fonts to
-remain under this license does not apply to any document created
-using the Font Software.
-
-TERMINATION
-This license becomes null and void if any of the above conditions are
-not met.
-
-DISCLAIMER
-THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
-EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
-MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
-OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
-COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
-INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
-DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
-FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
-OTHER DEALINGS IN THE FONT SOFTWARE.
-</template><script src="./site.js"></script></body></html>
+<html id="top" lang="ru">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="dark" name="color-scheme"/>
+<title>Максим Чернигин — Junior Backend-разработчик</title>
+<link href="./favicon-32.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="./apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<link href="./styles.css" rel="stylesheet"/>
+<link href="https://bl3ssgod.github.io/portfolio/" rel="canonical"/>
+<meta content="Портфолио Максима Чернигина. LMS «Платформа» с пошаговым разбором публикации оценок, кадровая система «Ареал» и чат-бот для сайта." name="description"/>
+<meta content="#171715" name="theme-color"/>
+<meta content="website" property="og:type"/>
+<meta content="ru_RU" property="og:locale"/>
+<meta content="https://bl3ssgod.github.io/portfolio/" property="og:url"/>
+<meta content="Максим Чернигин — Junior Backend-разработчик" property="og:title"/>
+<meta content="Портфолио Максима Чернигина. LMS «Платформа» с пошаговым разбором публикации оценок, кадровая система «Ареал» и чат-бот для сайта." property="og:description"/>
+<meta content="https://bl3ssgod.github.io/portfolio/assets/portfolio-share.png" property="og:image"/>
+<meta content="image/png" property="og:image:type"/>
+<meta content="1200" property="og:image:width"/>
+<meta content="630" property="og:image:height"/>
+<meta content="Портфолио Максима Чернигина, Junior Backend-разработчика" property="og:image:alt"/>
+<meta content="summary_large_image" name="twitter:card"/>
+</head>
+<body class="author motion-b"><a class="skip" href="#main">К содержанию</a>
+<div class="page">
+<header class="mast">
+<nav aria-label="Основная навигация"><a href="#cases">Работы</a><a href="#skills">Навыки</a><a href="#contact">Контакты</a>
+</nav><a class="git" href="https://github.com/bl3ssgod" rel="noopener noreferrer" target="_blank">GitHub ↗</a>
+</header>
+<main id="main">
+<section class="hero poster">
+<div class="herotext">
+<h1>Портфолио.</h1>
+<p class="specialization">Junior Backend-разработчик</p>
+<p class="introdesc">Пишу API на Python и TypeScript, проектирую базы данных. Открыт к предложениям о работе.</p>
+</div>
+<div class="postermedia"><a aria-label="Основной проект Платформа" class="giant" href="#lms">01</a>
+<div class="postercrop"><a aria-label="Разобрать публикацию оценки в LMS" class="excerpt" href="#flow"><img alt="Фрагмент журнала с действием публикации оценок" height="393" src="./assets/lms-journal-excerpt.webp" width="1029"/><span aria-hidden="true" class="hotspot"></span></a>
+<div class="microbar"><strong>LMS «Платформа»</strong><a class="underlink" href="#flow">Как публикуется оценка <span aria-hidden="true">↘</span></a>
+</div>
+</div>
+</div>
+</section>
+<section id="cases">
+<div class="sectionline">
+<h2>Избранные работы</h2><span>01 — 03</span>
+</div>
+<div class="projects">
+<article class="project case0" id="lms">
+<div class="projecthead"><span aria-hidden="true" class="number">01</span>
+<div>
+<p class="eyeline">Основной проект · Образование</p>
+<h3>LMS «Платформа»</h3>
+</div>
+</div>
+<div class="casebody">
+<div class="casecopy">
+<p>Электронный журнал для начальной школы. Педагоги ведут уроки и выставляют оценки. Ученики видят задания, а родители — расписание, оценки и итоги недели.</p>
+<p class="stack">Python, FastAPI, SQLAlchemy, Alembic, PostgreSQL, Redis, Taskiq, S3, React, TypeScript, Docker Compose</p>
+<p class="private">Закрытый репозиторий</p>
+<details id="lms-details"><summary>Технические подробности</summary>
+<ul>
+<li>API проверяет доступ к конкретной записи. Родитель видит данные только своего ребёнка. Сессии можно отозвать в Redis. Запросы защищены от CSRF.</li>
+<li>Ключ идемпотентности позволяет повторить запрос на запись оценки без дублирования. История исправлений сохраняется. В первом классе используется безотметочная шкала.</li>
+<li>В расписании учитываются замены, в журнале — посещаемость и сдача тетрадей.</li>
+<li>Объявления можно отправлять выбранным получателям. Сервер проверяет права перед выдачей вложений из закрытого хранилища S3.</li>
+<li>Типы для клиентского приложения генерируются по описанию API в OpenAPI.</li>
+</ul>
+</details>
+</div>
+<div class="lmsgallery">
+<figure>
+<button aria-label="Увеличить изображение: Журнал педагога" class="plate" data-zoom="0" type="button"><img alt="Журнал педагога" height="900" loading="lazy" src="./assets/lms-journal.webp" width="1370"/><b aria-hidden="true">⤢</b></button><figcaption>Журнал педагога <span>демоданные</span></figcaption>
+</figure>
+<figure>
+<button aria-label="Увеличить изображение: Семейный кабинет" class="plate" data-zoom="1" type="button"><img alt="Семейный кабинет" height="900" loading="lazy" src="./assets/lms-family.webp" width="1370"/><b aria-hidden="true">⤢</b></button><figcaption>Семейный кабинет <span>демоданные</span></figcaption>
+</figure>
+</div>
+</div>
+<section aria-labelledby="flowtitle" id="flow" tabindex="-1">
+<div class="flowheading">
+<p class="eyeline">Серверная архитектура</p>
+<h4 id="flowtitle">Публикация оценки</h4>
+</div>
+<div class="flowbody">
+<div aria-label="Этапы публикации оценки" class="stages" role="group">
+<button aria-pressed="true" data-stage="0" type="button"><small>01</small>Журнал</button>
+<button aria-pressed="false" data-stage="1" type="button"><small>02</small>FastAPI</button>
+<button aria-pressed="false" data-stage="2" type="button"><small>03</small>PostgreSQL</button>
+<button aria-pressed="false" data-stage="3" type="button"><small>04</small>Taskiq</button>
+</div>
+<div aria-live="polite" class="explanation"><strong>Педагог публикует оценку</strong>
+<p>В журнале педагог выбирает действие публикации черновиков для учебной группы.</p>
+</div>
+</div>
+</section>
+</article>
+<article class="project case1" id="areal">
+<div class="projecthead"><span aria-hidden="true" class="number">02</span>
+<div>
+<p class="eyeline">Производственная практика</p>
+<h3>Кадровая система «Ареал»</h3>
+</div>
+</div>
+<div class="casebody">
+<div class="casecopy">
+<p>Учебная система кадрового учёта. В ней можно вести справочники организаций и должностей и выстраивать иерархию отделов.</p>
+<p class="stack">TypeScript, Node.js, NestJS, PostgreSQL, Vue, Quasar, Docker</p><a aria-label="Код проекта на GitHub, новая вкладка" class="repo-link" href="https://github.com/bl3ssgod/areal-praktika" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="18" viewBox="0 0 16 16" width="18"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.23.48-2.69-.95-2.69-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg><span>Код проекта</span><b aria-hidden="true">↗</b></a>
+<details id="areal-details"><summary>Технические подробности</summary>
+<ul>
+<li>Отдел и его родитель должны принадлежать одной организации. Это ограничение задано составным внешним ключом в PostgreSQL.</li>
+<li>Через REST API можно добавить, изменить или пометить запись как удалённую. Сервер не даст вложить отдел в собственный подотдел или удалить отдел с действующими подотделами.</li>
+</ul>
+</details>
+</div>
+<figure>
+<button aria-label="Увеличить изображение: Справочник отделов" class="plate" data-zoom="2" type="button"><img alt="Справочник отделов" height="900" loading="lazy" src="./assets/areal.webp" width="1370"/><b aria-hidden="true">⤢</b></button><figcaption>Справочник отделов <span>демоданные</span></figcaption>
+</figure>
+</div>
+</article>
+<article class="project case2" id="bot">
+<div class="projecthead"><span aria-hidden="true" class="number">03</span>
+<div>
+<p class="eyeline">Чат-бот · Интеграции</p>
+<h3>ИИ-чат-бот для сайта</h3>
+</div>
+</div>
+<div class="casebody">
+<div class="casecopy">
+<p>Чат-бот для детейлинг-студии. Помогает клиенту подобрать услугу, узнать ориентировочную цену и выбрать время для записи.</p>
+<p class="stack">Сервер — Python, FastAPI, aiogram, SQLite и Gemini API. Виджет — JavaScript.</p>
+<p class="demo-note">В открытом доступе только демоверсия. Она работает в браузере без Python-сервера.</p><a aria-label="Код демоверсии на GitHub, новая вкладка" class="repo-link" href="https://github.com/bl3ssgod/detailing-demo" rel="noopener noreferrer" target="_blank"><svg aria-hidden="true" fill="currentColor" height="18" viewBox="0 0 16 16" width="18"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.23.48-2.69-.95-2.69-.95-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.85c.68 0 1.36.09 2 .27 1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"></path></svg><span>Код демоверсии</span><b aria-hidden="true">↗</b></a>
+<details id="bot-details"><summary>Технические подробности</summary>
+<ul>
+<li>В серверной версии виджет сайта и Telegram-бот используют одну логику диалога. FastAPI принимает сообщения, а записи клиентов хранятся в SQLite.</li>
+<li>Данные заявки можно передать в Google Sheets через вебхук. Стили виджета изолированы от страницы с помощью Shadow DOM.</li>
+</ul>
+</details>
+</div>
+<figure>
+<button aria-label="Увеличить изображение: Диалог с консультантом" class="plate" data-zoom="3" type="button"><img alt="Диалог с консультантом" height="610" loading="lazy" src="./assets/chatbot.webp" width="522"/><b aria-hidden="true">⤢</b></button><figcaption>Диалог с консультантом <span>демоданные</span></figcaption>
+</figure>
+</div>
+</article>
+</div>
+<section aria-labelledby="next-label" class="next-work">
+<h3 id="next-label"><span class="next-index">04</span><span aria-hidden="true">/</span> Следующий проект</h3>
+<p class="next-caption">Продолжение следует.</p>
+<p class="next-status">В разработке<span aria-hidden="true" class="next-line"><i></i></span></p>
+</section>
+</section>
+<section class="skills" id="skills">
+<div>
+<p class="eyeline">Обо мне</p>
+<h2>Навыки</h2>
+<p class="about">Меня особенно интересует, как защитить данные и сохранить их целостность при сбоях и повторных запросах. Работаю с Git, тесты на Python пишу с pytest.</p>
+</div>
+<dl>
+<div><dt>API</dt><dd>Проверка прав и защита от повторной записи<a href="#lms-details">Журнал в «Платформе» ↗</a></dd>
+</div>
+<div><dt>Данные</dt><dd>Связи между таблицами и ограничения целостности<a href="#areal-details">Иерархия отделов в «Ареале» ↗</a></dd>
+</div>
+<div><dt>Интеграции</dt><dd>Общая логика для сайта и бота<a href="#bot-details">Виджет и Telegram ↗</a></dd>
+</div>
+</dl>
+</section>
+</main>
+<footer id="contact">
+<div>
+<p class="contact-name">Максим Чернигин</p>
+<h2>Связаться</h2>
+<p>Рассматриваю и fullstack-позиции с упором на серверную разработку.</p>
+</div>
+<div class="contacts"><a href="https://t.me/godblessed77">Telegram <span>↗</span></a><a href="https://github.com/bl3ssgod" rel="noopener noreferrer" target="_blank">GitHub <span>↗</span></a>
+</div>
+<div class="end"><a href="https://github.com/bl3ssgod/portfolio" rel="noopener noreferrer" target="_blank">Код портфолио ↗</a><a href="#top">Наверх ↑</a>
+</div>
+</footer>
+</div>
+<dialog aria-labelledby="zoomtitle">
+<div class="toolbar"><strong id="zoomtitle"></strong>
+<button autofocus="" class="close" type="button">Закрыть ×</button>
+</div>
+<div aria-label="Скриншот. Нажмите плюс или минус для масштаба, стрелки для перемещения." class="viewer" role="group" tabindex="0"><img alt="" class="large" draggable="false"/>
+</div>
+<div class="toolbar gallery-tools">
+<button aria-label="Предыдущее изображение" class="prev" type="button">← <span>Предыдущее</span></button>
+<div aria-label="Масштаб" class="scale" role="group">
+<button aria-label="Уменьшить" class="smaller" type="button">−</button>
+<button aria-label="Вернуть исходный масштаб" class="reset" type="button">1×</button>
+<button aria-label="Увеличить" class="bigger" type="button">+</button>
+</div>
+<button aria-label="Следующее изображение" class="next" type="button"><span>Следующее</span> →</button>
+</div>
+</dialog>
+<script src="./site.js"></script>
+</body>
+</html>
