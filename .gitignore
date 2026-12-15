@@ -1,0 +1,14 @@
+# Local secrets
+.env
+.env.*
+*.env
+!.env.example
+.envrc
+*.key
+*.pem
+*.p12
+*.pfx
+credentials*.json
+*service-account*.json
+*service_account*.json
+secrets/
